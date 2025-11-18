@@ -1,14 +1,16 @@
+const API_URL = "http://127.0.0.1:8000";
+
 async function loadProducts() {
     try {
-        const response = await fetch("http://127.0.0.1:8000/api/products");
-
+        const response = await fetch(`${API_URL}/api/products`);
         const data = await response.json();
+
         console.log(data);
 
         let html = "";
 
         data.forEach(p => {
-            let img = p.image ? `http://127.0.0.1:8000/storage/${p.image}` : "";
+            let img = p.image ? `${API_URL}/storage/${p.image}` : "";
 
             html += `
                 <div class="product">
@@ -23,7 +25,8 @@ async function loadProducts() {
 
     } catch (error) {
         console.log("Error loading products:", error);
-        document.getElementById("product-list").innerHTML = "<p style='color:red;'>Failed to load products.</p>";
+        document.getElementById("product-list").innerHTML =
+            "<p style='color:red;'>Failed to load products.</p>";
     }
 }
 

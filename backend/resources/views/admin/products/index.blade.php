@@ -37,7 +37,7 @@
         <input type="number" name="price" required>
 
         <label>Product Image</label>
-        <input type="file" name="image">
+        <input type="file" name="image" accept="image/*">
 
         <button type="submit">Add Product</button>
     </form>
@@ -60,6 +60,8 @@
             <td>
                 @if($p->image)
                     <img src="{{ asset('storage/' . $p->image) }}" alt="">
+                @else
+                    No Image
                 @endif
             </td>
             <td>{{ $p->name }}</td>

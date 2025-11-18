@@ -18,12 +18,13 @@ class ProductAdminController extends Controller
         $request->validate([
             'name'  => 'required',
             'price' => 'required|integer',
-            'image' => 'nullable|image'
+            'image' => 'nullable|image|max:2048'
         ]);
 
         $imagePath = null;
 
         if ($request->hasFile('image')) {
+            // stores in storage/app/public/products
             $imagePath = $request->file('image')->store('products', 'public');
         }
 
